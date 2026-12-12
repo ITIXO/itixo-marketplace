@@ -570,8 +570,8 @@ if (codexMarketplace?.interface?.displayName !== "itixo") {
 }
 for (const [rel, manifest, technicalName, version] of [
   [claudePluginManifestRel, claudePluginManifest, "itixo", "0.10.7"],
-  [codexPluginManifestRel, codexPluginManifest, "itixo", "0.9.11"],
-  [copilotPluginManifestRel, copilotPluginManifest, "itixo", "0.8.11"],
+  [codexPluginManifestRel, codexPluginManifest, "itixo", "0.9.12"],
+  [copilotPluginManifestRel, copilotPluginManifest, "itixo", "0.8.12"],
 ]) {
   if (!manifest) continue;
   if (manifest.name !== technicalName) fail(`${rel}: technical name must remain '${technicalName}'`);

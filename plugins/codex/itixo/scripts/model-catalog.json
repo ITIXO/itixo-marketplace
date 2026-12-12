@@ -38,10 +38,11 @@
     "astra": {
       "providers": {
         "codex": {
-          "default": "gpt-6.2-astra",
+          "default": "gpt-6.3-astra",
           "versions": [
             "gpt-6-astra",
-            "gpt-6.2-astra"
+            "gpt-6.2-astra",
+            "gpt-6.3-astra"
           ]
         }
       }
@@ -97,6 +98,14 @@
           "max"
         ],
         "gpt-6.2-sol": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "gpt-6.3-astra": [
           "low",
           "medium",
           "high",

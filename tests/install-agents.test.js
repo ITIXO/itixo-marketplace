@@ -31,7 +31,7 @@ const DEFAULT_SETTINGS = {
   "itixo-junior-builder": { model: "gpt-6-luna", effort: "high" },
   "itixo-planner": { model: null, effort: null },
   "itixo-reviewer": { model: "gpt-6.1-terra", effort: "medium" },
-  "itixo-security-reviewer": { model: "gpt-6.2-astra", effort: "max" },
+  "itixo-security-reviewer": { model: "gpt-6.3-astra", effort: "max" },
   "itixo-tester": { model: "gpt-6.1-terra", effort: "medium" },
 };
 
@@ -154,7 +154,7 @@ test("installs exactly nine default custom agents into an isolated personal home
       assert.match(readAgent(home, agentId), /^model_reasoning_effort = "medium"$/m);
     }
     assert.doesNotMatch(readAgent(home, "itixo-planner"), /^model(?:_reasoning_effort)? =/m);
-    assertAgentSettings(home, "itixo-security-reviewer", { model: "gpt-6.2-astra", effort: "max" });
+    assertAgentSettings(home, "itixo-security-reviewer", { model: "gpt-6.3-astra", effort: "max" });
   });
 });
 
@@ -319,7 +319,7 @@ test("accepts legacy and GPT-6 model aliases for every agent", () => {
       ["sol", "gpt-6.2-sol"],
       ["terra", "gpt-6.1-terra"],
       ["luna", "gpt-6-luna"],
-      ["astra", "gpt-6.2-astra"],
+      ["astra", "gpt-6.3-astra"],
       ["gpt6-sol", "gpt-6-sol"],
       ["gpt6-luna", "gpt-6-luna"],
       ["gpt-5.6-sol", "gpt-5.6-sol"],
@@ -327,6 +327,7 @@ test("accepts legacy and GPT-6 model aliases for every agent", () => {
       ["gpt-5.6-luna", "gpt-5.6-luna"],
       ["gpt-6-astra", "gpt-6-astra"],
       ["gpt-6.2-astra", "gpt-6.2-astra"],
+      ["gpt-6.3-astra", "gpt-6.3-astra"],
       ["gpt-6.2-sol", "gpt-6.2-sol"],
       ["gpt-6-sol", "gpt-6-sol"],
       ["gpt-6.1-sol", "gpt-6.1-sol"],
@@ -406,7 +407,7 @@ test("accepts GPT-6 efforts, including the inherited-effort sentinel", () => {
         ]);
         assert.equal(result.status, 0, result.stderr);
         assertAgentSettings(project, "itixo-planner", {
-          model: model === "astra" ? "gpt-6.2-astra" : model.replace("gpt6-", "gpt-6-"),
+          model: model === "astra" ? "gpt-6.3-astra" : model.replace("gpt6-", "gpt-6-"),
           effort: effort === "none" ? null : effort,
         });
       }
@@ -920,7 +921,7 @@ test("changes a tier alias without changing that alias default version", () => {
     for (const agentId of ["itixo-investigator", "itixo-junior-builder", "itixo-docs-updater"]) {
       assertAgentSettings(project, agentId, { model: "gpt-6-luna", effort: "high" });
     }
-    assertAgentSettings(project, "itixo-security-reviewer", { model: "gpt-6.2-astra", effort: "max" });
+    assertAgentSettings(project, "itixo-security-reviewer", { model: "gpt-6.3-astra", effort: "max" });
   });
 });
 

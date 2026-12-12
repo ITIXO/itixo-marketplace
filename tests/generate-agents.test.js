@@ -321,6 +321,19 @@ test("defaults Terra aliases to 6.1 while retaining Copilot Sonnet mid tier", ()
   }
 });
 
+test("defaults Astra to 6.3 while retaining earlier versions for both providers", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "base", "models", "model-catalog.json"), "utf8"));
+  for (const provider of ["codex", "copilot"]) {
+    const astra = catalog.aliases.astra.providers[provider];
+    assert.equal(astra.default, "gpt-6.3-astra");
+    assert.ok(astra.versions.includes("gpt-6.3-astra"));
+    assert.ok(astra.versions.includes("gpt-6.2-astra"));
+    assert.ok(astra.versions.includes("gpt-6-astra"));
+  }
+  assert.equal(PROVIDERS.codex.models.security, "gpt-6.3-astra");
+  assert.equal(PROVIDERS.copilot.models.security, "claude-opus-5.5");
+});
+
 test("resolves shared aliases to each provider's concrete model ID", () => {
   withTemporaryDirectory((temporary) => {
     const repository = makeGeneratorRepository(temporary);
@@ -432,7 +445,7 @@ test("renders provider model, TOML schema, and tool metadata from each tier", ()
   const securityReviewer = readBaseAgents(ROOT).find(({ name }) => name === "itixo-security-reviewer");
   assert.equal(readFrontmatter(renderClaude("itixo-security-reviewer", securityReviewer.agent)).model, "opus");
   assert.equal(readFrontmatter(renderClaude("itixo-security-reviewer", securityReviewer.agent)).effort, "max");
-  assert.match(renderCodex("itixo-security-reviewer", securityReviewer.agent), /^model = "gpt-6.2-astra"$/m);
+  assert.match(renderCodex("itixo-security-reviewer", securityReviewer.agent), /^model = "gpt-6.3-astra"$/m);
   assert.match(renderCodex("itixo-security-reviewer", securityReviewer.agent), /^model_reasoning_effort = "max"$/m);
 });
 
