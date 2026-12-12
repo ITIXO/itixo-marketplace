@@ -1,3 +1,9 @@
+## 2026-12-12
+
+### itixo 0.8.12
+
+- Default the `astra` alias to GPT-6.3 Astra, retaining older versions for explicit selection.
+
 ## 2026-12-01
 
 ### itixo 0.8.11
